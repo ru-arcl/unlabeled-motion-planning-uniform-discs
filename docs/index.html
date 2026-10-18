@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlabeled Discs Planner</title>
+<meta name="description" content="Interactive demo: motion planning for unlabeled unit discs with optimality guarantees (RSS 2015).">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="title">
+    <h1>Unlabeled discs, near-optimal paths</h1>
+    <p>Interactive demo of our RSS 2015 algorithm: unlabeled unit-disc robots follow paths whose total length is at most <em>OPT + 4rm</em>, and the plan runs with all robots moving at once. Red discs are starts, blue circles are goals; a robot that has reached its goal becomes an obstacle for the others.</p>
+  </div>
+  <nav>
+    <a href="https://github.com/ru-arcl/unlabeled-motion-planning-uniform-discs" title="source code">code</a>
+    <a href="https://www.roboticsproceedings.org/rss11/p11.html" title="RSS 2015 paper">paper</a>
+    <button id="theme" type="button" title="toggle light/dark theme" aria-label="toggle theme">◐</button>
+  </nav>
+</header>
+
+<main>
+  <section class="controls" aria-label="controls">
+    <label>Map
+      <select id="scenario">
+        <option value="cross">cross (8 robots)</option>
+        <option value="grid">grid (40 robots)</option>
+        <option value="maze">maze (26 robots)</option>
+        <option value="triangles">triangles (32 robots)</option>
+        <option value="fig3">Fig. 3 example (2 robots)</option>
+        <option value="random">random</option>
+      </select>
+    </label>
+    <span id="random-controls" class="group hidden">
+      <label>robots <input id="rand-m" type="number" min="1" max="40" value="8" inputmode="numeric"></label>
+      <label>obstacles <input id="rand-obs" type="number" min="0" max="20" value="5" inputmode="numeric"></label>
+      <label>radius <input id="rand-r" type="number" min="0.02" max="0.15" step="0.01" value="0.06" inputmode="decimal"></label>
+      <label>seed <input id="rand-seed" type="number" min="0" max="99999" value="1" inputmode="numeric"></label>
+      <button id="rand-new" type="button">new</button>
+    </span>
+    <label title="the plan is executed by all robots at once (each move starts as soon as it is clear of the robots already moving) or one robot at a time, in the order the algorithm produced">Playback
+      <select id="playback">
+        <option value="parallel" selected>all robots at once</option>
+        <option value="sequential">one robot at a time</option>
+      </select>
+    </label>
+    <label>View
+      <select id="view">
+        <option value="animate">animation</option>
+        <option value="assignment">first assignment Γ</option>
+        <option value="paths">all final paths</option>
+        <option value="freespace">free space</option>
+      </select>
+    </label>
+    <span class="group">
+      <button id="play" type="button">Pause</button>
+      <button id="step" type="button" title="jump to the end of the current move">Step</button>
+      <button id="reset" type="button">Restart</button>
+    </span>
+    <label>Speed <input id="speed" type="range" min="-2" max="2" step="0.25" value="0" aria-valuetext="normal"></label>
+    <label title="arc discretisation of the grown obstacles, degrees">Arc step
+      <select id="arcstep"><option>5</option><option selected>10</option><option>20</option></select>
+    </label>
+  </section>
+
+  <section class="stage">
+    <canvas id="canvas" aria-label="planning scene"></canvas>
+    <p class="hint">Drag any start or goal to replan. Every planned path avoids all stationary robots, so the plan runs with all robots moving at once; the one-at-a-time playback shows the order in which the algorithm produced the moves.</p>
+  </section>
+
+  <aside class="info" aria-label="results">
+    <h2 id="status" aria-live="polite">—</h2>
+    <table>
+      <tr><th>robots</th><td id="st-m">–</td></tr>
+      <tr><th>lower bound |Γ₁|</th><td id="st-lb">–</td></tr>
+      <tr><th>solution cost |Π|</th><td id="st-cost">–</td></tr>
+      <tr><th>guarantee OPT + 4rm</th><td id="st-bound">–</td></tr>
+      <tr><th>0-hop / 1-hop moves</th><td id="st-hops">–</td></tr>
+      <tr><th>makespan, all at once</th><td id="st-makespan">–</td></tr>
+      <tr><th>planning time</th><td id="st-time">–</td></tr>
+      <tr><th>validator</th><td id="st-valid">–</td></tr>
+    </table>
+    <ul class="legend">
+      <li><span class="sw start"></span><span>start (waiting robot); the moving one has a dotted 2r ring</span></li>
+      <li><span class="sw goal"></span><span>goal</span></li>
+      <li><span class="sw parked"></span><span>parked robot (now an obstacle)</span></li>
+      <li><span class="sw zero"></span><span>0-hop path</span></li>
+      <li><span class="sw one"></span><span>1-hop path (joins γ<sub>k</sub> at ×)</span></li>
+      <li><span class="sw gamma"></span><span>borrowed path γ<sub>k</sub> (dashed)</span></li>
+    </ul>
+    <p id="warn" class="warn hidden" aria-live="polite"></p>
+    <ol id="moves" class="moves"></ol>
+  </aside>
+</main>
+
+<footer>
+  K. Solovey, J. Yu, O. Zamir, D. Halperin. <em>Motion Planning for Unlabeled Discs with Optimality Guarantees.</em> RSS 2015.
+  Demo and code: BSD-3-Clause, ARC Lab, Rutgers University.
+</footer>
+
+<script src="engine.js"></script>
+<script src="scenarios.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

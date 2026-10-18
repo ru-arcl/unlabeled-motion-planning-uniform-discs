@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the RSS 2015 paper."
+title: "Unlabeled discs with optimality guarantees (reimplementation)"
+authors:
+  - name: "Algorithmic Robotics and Control (ARC) Lab, Rutgers University"
+license: BSD-3-Clause
+version: 1.0.0
+date-released: "2026-10-18"
+repository-code: "https://github.com/ru-arcl/unlabeled-motion-planning-uniform-discs"
+url: "https://ru-arcl.github.io/unlabeled-motion-planning-uniform-discs/"
+preferred-citation:
+  type: conference-paper
+  title: "Motion Planning for Unlabeled Discs with Optimality Guarantees"
+  authors:
+    - family-names: Solovey
+      given-names: Kiril
+    - family-names: Yu
+      given-names: Jingjin
+    - family-names: Zamir
+      given-names: Or
+    - family-names: Halperin
+      given-names: Dan
+  collection-title: "Proceedings of Robotics: Science and Systems"
+  year: 2015
+  doi: 10.15607/RSS.2015.XI.011

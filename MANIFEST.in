@@ -1,0 +1,6 @@
+include LICENSE README.md CITATION.cff
+recursive-include tests *.py *.json *.js
+recursive-include docs *.md
+prune build
+prune docs/figures
+global-exclude __pycache__ *.pyc

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unlabeled-discs"
+version = "1.0.0"
+description = "Motion planning for unlabeled unit discs with optimality guarantees (RSS 2015), reimplemented"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{name = "Algorithmic Robotics and Control (ARC) Lab, Rutgers University"}]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering",
+    "Intended Audience :: Science/Research",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/ru-arcl/unlabeled-motion-planning-uniform-discs"
+Demo = "https://ru-arcl.github.io/unlabeled-motion-planning-uniform-discs/"
+Paper = "https://doi.org/10.15607/RSS.2015.XI.011"
+
+[project.optional-dependencies]
+viz = ["matplotlib>=3.5"]
+test = ["pytest>=7", "numpy>=1.21", "scipy>=1.7"]
+
+[project.scripts]
+unlabeled-discs = "unlabeled_discs.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
